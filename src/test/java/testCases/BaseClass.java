@@ -28,11 +28,11 @@ import java.util.Properties;
 public class BaseClass {
 	public Logger logger; // Log4j
 	public static WebDriver driver;
-    public Properties p;
-	@BeforeClass(groups= {"Sanity","Regression","Master","Datadrivern"})
-	@Parameters({ "os", "browser" })
-	public void SetUp(String os, String br) throws IOException {
-		
+    	public Properties p;
+		@BeforeClass(groups= {"Sanity","Regression","Master","Datadriver"})
+		@Parameters({ "os", "browser" })
+		public void SetUp(String os, String br) throws IOException {
+
 		FileReader file = new FileReader(".//src//test//resources//config.poperties");
 		p= new Properties();
 		p.load(file);
@@ -93,14 +93,18 @@ public class BaseClass {
 	    File sourceFile = takesScreenshot.getScreenshotAs(OutputType.FILE);
 
 	    // Define target path where screenshot will be saved
-	    String targetFilePath = System.getProperty("user.dir") + "\\screenshots\\" + tname + "_" + timeStamp + ".png";
-	    File targetFile = new File(targetFilePath);
+	    		File screenshotsDir = new File(System.getProperty("user.dir") + File.separator + "screenshots");
+		if (!screenshotsDir.exists()) {
+			screenshotsDir.mkdirs();
+		}
+		String targetFilePath = new File(screenshotsDir, tname + "_" + timeStamp + ".png").getAbsolutePath();
+		File targetFile = new File(targetFilePath);
 
-	    // Move source file to target location
-	    sourceFile.renameTo(targetFile);
+		// Move source file to target location
+		sourceFile.renameTo(targetFile);
 
-	    // Return the path of the saved screenshot
-	    return targetFilePath;
-	}
+		// Return the path of the saved screenshot
+		return targetFilePath;
+}
 	
 }

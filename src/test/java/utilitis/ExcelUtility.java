@@ -32,7 +32,7 @@ public class ExcelUtility {
         fi = new FileInputStream(path);
         workbook = new XSSFWorkbook(fi);
         sheet = workbook.getSheet(sheetName);
-        int rowcount = sheet.getLastRowNum();
+        int rowcount = sheet.getLastRowNum() + 1; // convert last index to count
         workbook.close();
         fi.close();
         return rowcount;

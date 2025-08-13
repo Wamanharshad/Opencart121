@@ -32,7 +32,9 @@ public class ExtentReportUtilities implements ITestListener {
 
 		String timeStamp = new SimpleDateFormat("yyyy.MM.dd.HH.mm.ss").format(new Date()); // time stamp
 		repName = "Test-Report-" + timeStamp + ".html";
-		sparkReporter = new ExtentSparkReporter(".\\reports\\" + repName); // specify location of the report
+		String reportsDir = System.getProperty("user.dir") + File.separator + "reports";
+		new File(reportsDir).mkdirs();
+		sparkReporter = new ExtentSparkReporter(reportsDir + File.separator + repName); // specify location of the report
 		sparkReporter.config().setDocumentTitle("Opencart Automation Report"); // Title of report
 		sparkReporter.config().setReportName("Opencart Functional Testing"); // name of the report
 		sparkReporter.config().setTheme(Theme.DARK);
@@ -91,7 +93,7 @@ public class ExtentReportUtilities implements ITestListener {
 	public void onFinish(ITestContext testContext) {
 		extent.flush();
 
-		String pathOfExtentReport = System.getProperty("user.dir") + "\\reports\\" + repName;
+		String pathOfExtentReport = System.getProperty("user.dir") + File.separator + "reports" + File.separator + repName;
 		File extentReport = new File(pathOfExtentReport);
 
 		try {

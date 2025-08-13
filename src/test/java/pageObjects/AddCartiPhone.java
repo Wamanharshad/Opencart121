@@ -10,8 +10,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class AddCartiPhone extends BasePage {
 
-	WebDriver driver;
-
 	public AddCartiPhone(WebDriver driver) {
 		super(driver);
 	}

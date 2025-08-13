@@ -1,6 +1,7 @@
 package utilitis;
 
 import java.io.IOException;
+import java.io.File;
 
 import org.testng.annotations.DataProvider;
 
@@ -8,20 +9,19 @@ public class DataProviders {
 @DataProvider(name="LoginData")
 	public String [] [] getData() throws IOException {
 		
-		String path =".\\TestData\\Book1.xlsx";
+		String path = System.getProperty("user.dir") + File.separator + "TestData" + File.separator + "Book1.xlsx";
 		
 		ExcelUtility xlutil = new ExcelUtility(path);
 		
-		int totalrows =xlutil.getRowCount("Sheet1");
-		int totalcols=xlutil.getCellCount("Sheet1",1);
+		int totalrows = xlutil.getRowCount("Sheet1");
+		int totalcols = xlutil.getCellCount("Sheet1", 0);
 		
+		// skip header row (assumes row 0 is header)
+		String logindata[][] = new String[totalrows - 1][totalcols];
 		
-		String logindata[] [] = new String [totalrows-1][totalcols];
-		
-		for(int i=1;i<totalrows;i++) {
-		
-			for(int j=0;j<totalcols;j++) {
-				logindata[i-1][j]=xlutil.getCellData("Sheet1",i,j);
+		for (int i = 1; i < totalrows; i++) {
+			for (int j = 0; j < totalcols; j++) {
+				logindata[i - 1][j] = xlutil.getCellData("Sheet1", i, j);
 			}
 		}
 		return logindata;
